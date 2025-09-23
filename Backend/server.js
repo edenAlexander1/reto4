@@ -11,7 +11,7 @@ const dbConnection = mysql.createConnection({
     host: 'localhost',
     user: 'root', // Reemplaza con tu usuario de MySQL
     //password: 'tu_contraseña',  Reemplaza con tu contraseña de MySQL
-    database: 'mi_aplicacion' // Reemplaza con el nombre de tu base de datos del Reto #1
+    database: 'reto' // Reemplaza con el nombre de tu base de datos del Reto #1
 });
 
 // Muestra el estado de la conexión en la consola
