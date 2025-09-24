@@ -1,32 +1,23 @@
-// Importa las librerías necesarias
+// server.js
 const express = require('express');
-const mysql = require('mysql2');
+const registroRoutes = require('./routes/registro');
+const dbConnection = require('./config/database'); // Importa la conexión desde el nuevo archivo
+const anuncioRoutes = require('./routes/anuncio');
 
-// Crea una instancia de la aplicación Express
 const app = express();
-const PORT = 3000; // Define el puerto del servidor
+const PORT = 3000;
 
-// Configura la conexión a la base de datos MySQL
-const dbConnection = mysql.createConnection({
-    host: 'localhost',
-    user: 'root', // Reemplaza con tu usuario de MySQL
-    //password: 'tu_contraseña',  Reemplaza con tu contraseña de MySQL
-    database: 'reto' // Reemplaza con el nombre de tu base de datos del Reto #1
-});
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Muestra el estado de la conexión en la consola
-dbConnection.connect(error => {
-    if (error) {
-        console.error('Error al conectar con la base de datos: ' + error.stack);
-        return;
-    }
-    console.log('Conexión exitosa a la base de datos con el ID: ' + dbConnection.threadId);
-});
-
-// Define una ruta básica para probar que el servidor funciona
+// Define tus rutas.
 app.get('/', (req, res) => {
     res.send('¡Servidor de backend funcionando!');
 });
+
+// Usa las rutas del módulo registroRoutes
+app.use('/api', registroRoutes);
+app.use('/api', anuncioRoutes);
 
 // Inicia el servidor
 app.listen(PORT, () => {
