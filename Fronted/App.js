@@ -5,19 +5,44 @@ import { useForm, Controller } from 'react-hook-form';
 export default function App() {
   const { control, handleSubmit, formState: { errors } } = useForm();
   const [isLoading, setIsLoading] = useState(false);
-  const [sessionMessage, setSessionMessage] = useState('');
+  // Se elimina 'sessionMessage' ya que usaremos Alert para el resultado
 
-  const onSubmit = data => {
+  const onSubmit = async () => {
     setIsLoading(true);
-    // Simula una validación de login
-    setTimeout(() => {
-      setIsLoading(false);
-      if (data.username === 'admin' && data.password === '1234') {
-        setSessionMessage('Sesión ingresada');
-      } else {
-        setSessionMessage('');
+    // Datos a enviar en el body de la petición POST
+    const postBody = {
+      "User_name": "GaelC",
+      "contraseña": "123456789"
+    };
+    
+    try {
+      // URL de prueba para peticiones POST. Se recomienda reemplazar con tu API real.
+      const response = await fetch('https://jsonplaceholder.typicode.com/posts', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(postBody),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Error en la petición: ${response.status}`);
       }
-    }, 2000);
+
+      const jsonResponse = await response.json();
+      
+      // Muestra un mensaje de éxito con el ID de la respuesta
+      Alert.alert(
+        "¡Petición exitosa! 🎉",
+        `Datos enviados:\nUsuario: ${postBody.User_name}\nContraseña: ${postBody.contraseña}\n\nRespuesta de la API (ID): ${jsonResponse.id}`
+      );
+
+    } catch (error) {
+      // Muestra un mensaje de error
+      Alert.alert("Error al iniciar sesión 😟", error.message);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -63,15 +88,14 @@ export default function App() {
       />
       {errors.password && <Text style={styles.errorText}>{errors.password.message}</Text>}
 
-      {/* Mensaje de sesión ingresada */}
-      {sessionMessage !== '' && (
-        <Text style={styles.successMessage}>{sessionMessage}</Text>
-      )}
+      {/* Se elimina el mensaje de sesión ingresada ya que se usa Alert */}
 
       {/* Botón de inicio de sesión */}
       <Button
         title={isLoading ? 'Cargando...' : 'Iniciar sesión'}
-        onPress={handleSubmit(onSubmit)}
+        // Se llama a handleSubmit sin argumentos, ya que los datos del formulario 
+        // ya no se usan en la petición (se usan los datos estáticos).
+        onPress={handleSubmit(onSubmit)} 
         disabled={isLoading}
       />
     </View>
