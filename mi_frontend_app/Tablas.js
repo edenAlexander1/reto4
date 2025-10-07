@@ -5,7 +5,7 @@ export default function Tablas() {
   const [records, setRecords] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Función para obtener los registros desde el backend
+  // Función para obtener los registros desde el backend.
   const fetchRecords = async () => {
     try {
       // Reemplaza la URL con la ruta correcta de tu API backend
