@@ -9,7 +9,7 @@ export default function Tablas() {
   const fetchRecords = async () => {
     try {
       // Reemplaza la URL con la ruta correcta de tu API backend
-      const response = await fetch('http://<tu_backend_url>/api/registro'); // Aquí solo se hace un GET
+      const response = await fetch(''); // Aquí solo se hace un GET
       const data = await response.json();
       setRecords(data); // Establece los registros obtenidos en el estado
     } catch (error) {
